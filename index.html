@@ -671,9 +671,20 @@ const DATA = {
     materials:   ['Cardboard','Paper','Tape','Glue','Straws','Plastic cups','Rubber bands','Sticks (wood/bamboo)']
   },
   'Transport Chaos': {
-    objectives:  ['Move object A to B','Build conveyor system','Build marble transport route','Build fastest transport path','Build obstacle bypass system'],
-    punishments: ['Block one route','Reverse slope direction','Remove transport section','Add obstacle','Reduce usable materials'],
-    disasters:   ['Tilted platform','Falling obstacles','Wind bursts','Route flooding','Moving barriers'],
+    objectives: ['Speed run delivery (A to B as fast as possible)', 'Precision drop delivery (land in target zone)', 'Stable transport run (no fall or derailment)', 'Multi-stage route delivery (pass checkpoints)', 'Obstacle navigation run (avoid blocked paths)', 'Low-energy transport (minimal slope/force)',  'Chaos-resistant delivery (survive disturbances)',  'Recovery transport system (self-correct after failure)',  'Time-limit delivery (finish before timer ends)',  'Split-path selection delivery (choose correct route)'],
+    punishments: [  'Block one route segment',  'Remove one support section',  'Narrow path width',  'Add obstacle on active path',  'Reduce available materials',  'Increase travel distance',  'Introduce gap in route',  'Force detour requirement',  'Disable one checkpoint section',  'Increase friction on one segment'],
+    disasters: [
+  'Tilted platform (gradual angle change)',
+  'Controlled shaking (table vibration)',
+  'Timed obstacle drops (manual release objects)',
+  'Wind bursts (fan pulses)',
+  'Route flooding (water intrusion in sections)',
+  'Path interference (temporary blockage added)',
+  'Surface friction change (tape/sand added to segment)',
+  'Checkpoint disruption (remove or shift checkpoint)',
+  'Visibility reduction (limited view / blind segment)',
+  'Random impact event (drop object near route)'
+],
     materials:   ['Straws','Sticks','Tape','Magnets','Marbles / steel balls','Plastic cups','Rubber bands','Cardboard']
   },
   'Survival Timer': {
