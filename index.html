@@ -24,7 +24,6 @@
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -36,7 +35,6 @@
     position: relative;
   }
 
-  /* ── grid background ── */
   body::before {
     content: '';
     position: fixed; inset: 0;
@@ -48,16 +46,12 @@
     z-index: 0;
   }
 
-  /* ── scanlines ── */
   body::after {
     content: '';
     position: fixed; inset: 0;
     background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0,0,0,0.12) 2px,
-      rgba(0,0,0,0.12) 4px
+      0deg, transparent, transparent 2px,
+      rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px
     );
     pointer-events: none;
     z-index: 999;
@@ -71,14 +65,11 @@
     padding: 0 20px 60px;
   }
 
-  /* ══════════════════════════════════════════════
-     HEADER
-  ══════════════════════════════════════════════ */
+  /* ══ HEADER ══ */
   .header {
     text-align: center;
     padding: 44px 20px 28px;
   }
-
   .header-eyebrow {
     font-size: 10px;
     letter-spacing: 7px;
@@ -86,7 +77,6 @@
     color: rgba(255,255,255,0.3);
     margin-bottom: 14px;
   }
-
   .header-title {
     font-family: var(--font-head);
     font-size: clamp(26px, 5.5vw, 60px);
@@ -94,32 +84,22 @@
     text-transform: uppercase;
     line-height: 0.95;
     background: linear-gradient(120deg,
-      var(--c-template) 0%,
-      var(--c-disaster) 30%,
-      var(--c-punishment) 55%,
-      var(--c-objective) 78%,
-      var(--c-material) 100%
+      var(--c-template) 0%, var(--c-disaster) 30%,
+      var(--c-punishment) 55%, var(--c-objective) 78%, var(--c-material) 100%
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     filter: drop-shadow(0 0 22px rgba(255,215,0,.25));
   }
-
   .header-rule {
-    width: 220px;
-    height: 1px;
+    width: 220px; height: 1px;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
     margin: 18px auto 0;
   }
 
-  /* ══════════════════════════════════════════════
-     SPIN-ALL BUTTON
-  ══════════════════════════════════════════════ */
-  .spin-all-wrap {
-    text-align: center;
-    padding: 22px 20px 10px;
-  }
+  /* ══ SPIN-ALL BTN ══ */
+  .spin-all-wrap { text-align: center; padding: 22px 20px 10px; }
 
   .spin-all-btn {
     font-family: var(--font-head);
@@ -136,47 +116,30 @@
     color: #060606;
     transition: transform .18s, box-shadow .18s;
   }
-
   .spin-all-btn::before {
     content: '';
     position: absolute;
     top: -60%; left: -60%;
     width: 220%; height: 220%;
-    background: linear-gradient(
-      45deg,
-      transparent 30%,
-      rgba(255,255,255,.22) 50%,
-      transparent 70%
-    );
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);
     animation: shimmerBtn 2.8s linear infinite;
   }
-
   @keyframes shimmerBtn {
-    0%   { transform: translateX(-120%) translateY(-120%) rotate(0deg); }
-    100% { transform: translateX(60%) translateY(60%) rotate(0deg); }
+    0%   { transform: translateX(-120%) translateY(-120%); }
+    100% { transform: translateX(60%)   translateY(60%);   }
   }
-
   .spin-all-btn:hover:not(:disabled) {
     transform: scale(1.045);
     box-shadow: 0 0 36px rgba(255,215,0,.5), 0 0 70px rgba(255,215,0,.2);
   }
-
   .spin-all-btn:active:not(:disabled) { transform: scale(.97); }
-
   .spin-all-btn:disabled {
-    background: #1e1e2a;
-    color: #3a3a50;
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none;
-    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    background: #1e1e2a; color: #3a3a50;
+    cursor: not-allowed; box-shadow: none; transform: none;
   }
-
   .spin-all-btn:disabled::before { animation: none; }
 
-  /* ══════════════════════════════════════════════
-     STATUS BAR
-  ══════════════════════════════════════════════ */
+  /* ══ STATUS BAR ══ */
   .status-bar {
     text-align: center;
     padding: 12px 16px;
@@ -188,29 +151,21 @@
     border-top: 1px solid var(--border-dim);
     border-bottom: 1px solid var(--border-dim);
   }
-
   .status-bar .hl { color: var(--c-template); }
 
-  /* ══════════════════════════════════════════════
-     WHEELS LAYOUT
-  ══════════════════════════════════════════════ */
-  .template-row {
-    margin-bottom: 18px;
-  }
+  /* ══ LAYOUT ══ */
+  .template-row { margin-bottom: 18px; }
 
   .sub-wheels-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px;
   }
-
   @media (max-width: 680px) {
     .sub-wheels-grid { grid-template-columns: 1fr; }
   }
 
-  /* ══════════════════════════════════════════════
-     WHEEL PANEL
-  ══════════════════════════════════════════════ */
+  /* ══ WHEEL PANEL ══ */
   .wheel-panel {
     background: var(--bg-panel);
     border: 1px solid var(--border-dim);
@@ -218,322 +173,243 @@
     overflow: hidden;
     transition: border-color .3s, box-shadow .3s;
   }
-
-  /* top accent bar */
   .wheel-panel::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
+    top: 0; left: 0; right: 0; height: 2px;
     background: var(--pc);
     box-shadow: 0 0 12px var(--pc), 0 0 24px var(--pc);
     transition: box-shadow .3s;
   }
-
-  .wheel-panel.locked {
-    opacity: .45;
-    pointer-events: none;
-  }
-
-  .wheel-panel.unlocked {
-    border-color: rgba(255,255,255,.1);
-  }
-
+  .wheel-panel.locked { opacity: .45; pointer-events: none; }
+  .wheel-panel.unlocked { border-color: rgba(255,255,255,.1); }
   .wheel-panel.spinning {
     border-color: var(--pc);
     box-shadow: 0 0 20px rgba(0,0,0,.6), inset 0 0 30px rgba(0,0,0,.4);
   }
+  .wheel-panel.spinning::before { box-shadow: 0 0 20px var(--pc), 0 0 50px var(--pc); }
 
-  .wheel-panel.spinning::before {
-    box-shadow: 0 0 20px var(--pc), 0 0 50px var(--pc);
-  }
-
-  /* scan-line sweeper */
   .scan-sweep {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
     background: linear-gradient(90deg, transparent, var(--pc), transparent);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 5;
+    opacity: 0; pointer-events: none; z-index: 5;
   }
-
   .wheel-panel.spinning .scan-sweep {
     opacity: .7;
     animation: sweep .28s linear infinite;
   }
-
-  @keyframes sweep {
-    0%   { top: -3px; }
-    100% { top: 100%; }
-  }
+  @keyframes sweep { 0% { top: -3px; } 100% { top: 100%; } }
 
   /* ── panel header ── */
   .panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 12px 16px;
     border-bottom: 1px solid var(--border-dim);
     background: rgba(0,0,0,.25);
   }
-
-  .panel-num {
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: rgba(255,255,255,.2);
-  }
-
+  .panel-num  { font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,.2); }
   .panel-name {
-    font-family: var(--font-head);
-    font-size: 13px;
-    letter-spacing: 3.5px;
-    text-transform: uppercase;
-    color: var(--pc);
-    text-shadow: 0 0 8px var(--pc);
+    font-family: var(--font-head); font-size: 13px;
+    letter-spacing: 3.5px; text-transform: uppercase;
+    color: var(--pc); text-shadow: 0 0 8px var(--pc);
   }
+  .panel-lock { font-size: 15px; line-height: 1; transition: all .3s; }
 
-  .panel-lock {
-    font-size: 15px;
-    line-height: 1;
-    transition: all .3s;
-  }
-
-  /* ── display area ── */
+  /* ── spin display ── */
   .panel-display {
     padding: 26px 18px 20px;
     min-height: 115px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
   }
-
   .display-sublabel {
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.22);
-    margin-bottom: 12px;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,.22); margin-bottom: 12px;
   }
-
   .display-value {
     font-family: var(--font-head);
     font-size: clamp(13px, 2.2vw, 19px);
-    letter-spacing: 2px;
-    text-align: center;
-    text-transform: uppercase;
-    line-height: 1.25;
-    color: rgba(255,255,255,.5);
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color .2s;
+    letter-spacing: 2px; text-align: center; text-transform: uppercase;
+    line-height: 1.25; color: rgba(255,255,255,.5);
+    min-height: 44px; display: flex; align-items: center; justify-content: center;
   }
-
-  .display-value.state-idle {
-    color: rgba(255,255,255,.22);
-    font-style: italic;
-  }
-
+  .display-value.state-idle   { color: rgba(255,255,255,.22); font-style: italic; }
   .display-value.state-spinning {
-    color: var(--pc);
-    text-shadow: 0 0 12px var(--pc), 0 0 28px var(--pc);
+    color: var(--pc); text-shadow: 0 0 12px var(--pc), 0 0 28px var(--pc);
     animation: flicker .08s steps(1) infinite;
   }
-
-  @keyframes flicker {
-    0%,100% { opacity: 1; }
-    50%      { opacity: .72; }
-  }
-
+  @keyframes flicker { 0%,100% { opacity:1; } 50% { opacity:.72; } }
   .display-value.state-result {
-    color: var(--pc);
-    text-shadow: 0 0 16px var(--pc), 0 0 40px var(--pc);
+    color: var(--pc); text-shadow: 0 0 16px var(--pc), 0 0 40px var(--pc);
     animation: glowPulse 2.4s ease-in-out infinite;
   }
-
   @keyframes glowPulse {
     0%,100% { text-shadow: 0 0 16px var(--pc), 0 0 40px var(--pc); }
-    50%      { text-shadow: 0 0 4px var(--pc); }
+    50%      { text-shadow: 0 0 4px  var(--pc); }
   }
 
-  /* ── tag strip ── */
+  /* ── tag strip (for spin wheels) ── */
   .panel-tags {
     padding: 0 16px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+    display: flex; flex-wrap: wrap; gap: 5px;
     min-height: 34px;
   }
-
   .tag {
-    font-size: 9px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
     padding: 3px 8px;
     border: 1px solid rgba(255,255,255,.1);
     color: rgba(255,255,255,.3);
-    border-radius: 0;
     transition: all .25s;
-    cursor: default;
   }
-
   .tag.tag-active {
-    border-color: var(--pc);
-    color: var(--pc);
+    border-color: var(--pc); color: var(--pc);
     background: rgba(255,255,255,.04);
-    box-shadow: 0 0 6px rgba(255,255,255,.05);
   }
 
   /* ── panel footer ── */
   .panel-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 10px 16px;
     border-top: 1px solid var(--border-dim);
   }
-
   .panel-status {
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.2);
-    transition: color .3s;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,.2); transition: color .3s;
   }
-
   .panel-status.s-ready  { color: var(--pc); }
   .panel-status.s-locked { color: rgba(255,255,255,.18); }
   .panel-status.s-spin   { color: var(--pc); animation: blink .6s step-end infinite; }
   .panel-status.s-done   { color: var(--pc); }
-
-  @keyframes blink {
-    0%,100% { opacity: 1; }
-    50%      { opacity: .2; }
-  }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.2; } }
 
   .spin-btn {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
+    font-family: var(--font-mono); font-size: 9px;
+    letter-spacing: 2.5px; text-transform: uppercase;
     padding: 7px 18px;
-    background: transparent;
-    border: 1px solid var(--pc);
-    color: var(--pc);
-    cursor: pointer;
-    transition: all .18s;
+    background: transparent; border: 1px solid var(--pc); color: var(--pc);
+    cursor: pointer; transition: all .18s;
   }
-
   .spin-btn:hover:not(:disabled) {
-    background: var(--pc);
-    color: #060606;
-    box-shadow: 0 0 16px var(--pc);
+    background: var(--pc); color: #060606; box-shadow: 0 0 16px var(--pc);
   }
-
   .spin-btn:disabled {
-    border-color: rgba(255,255,255,.1);
-    color: rgba(255,255,255,.15);
-    cursor: not-allowed;
+    border-color: rgba(255,255,255,.1); color: rgba(255,255,255,.15); cursor: not-allowed;
   }
 
-  /* corner brackets decoration */
+  /* corner brackets */
   .bracket {
-    position: absolute;
-    width: 12px; height: 12px;
-    border-color: var(--pc);
-    border-style: solid;
-    opacity: .3;
-    pointer-events: none;
+    position: absolute; width: 12px; height: 12px;
+    border-color: var(--pc); border-style: solid; opacity: .3; pointer-events: none;
   }
-  .bracket.tl { top:4px; left:4px;  border-width: 1px 0 0 1px; }
-  .bracket.tr { top:4px; right:4px; border-width: 1px 1px 0 0; }
+  .bracket.tl { top:4px;    left:4px;  border-width: 1px 0 0 1px; }
+  .bracket.tr { top:4px;    right:4px; border-width: 1px 1px 0 0; }
   .bracket.bl { bottom:4px; left:4px;  border-width: 0 0 1px 1px; }
   .bracket.br { bottom:4px; right:4px; border-width: 0 1px 1px 0; }
 
   /* ══════════════════════════════════════════════
-     RESULTS PANEL
+     MATERIAL PANEL (static display — no spin)
   ══════════════════════════════════════════════ */
-  .results-wrap {
-    margin-top: 30px;
+
+  /* Replace panel-display for material with a list board */
+  .material-board {
+    padding: 16px 16px 6px;
+    min-height: 115px;
   }
+
+  .material-board-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,.22); margin-bottom: 12px;
+  }
+
+  .material-board-locked {
+    font-family: var(--font-head);
+    font-size: 16px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,.18); font-style: italic;
+    padding: 18px 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .material-chips {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    padding-bottom: 10px;
+  }
+
+  .mat-chip {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 11px;
+    border: 1px solid var(--c-material);
+    color: var(--c-material);
+    background: rgba(105, 255, 71, 0.06);
+    box-shadow: 0 0 6px rgba(105,255,71,.12);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .3s, transform .3s, box-shadow .2s, background .2s;
+  }
+
+  .mat-chip.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mat-chip:hover {
+    background: rgba(105,255,71,.14);
+    box-shadow: 0 0 12px rgba(105,255,71,.3);
+  }
+
+  /* material panel footer — no spin btn, just count */
+  .mat-count {
+    font-family: var(--font-head);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--c-material);
+    text-shadow: 0 0 8px var(--c-material);
+  }
+  .mat-count.hidden { visibility: hidden; }
+
+  /* ══ RESULTS PANEL ══ */
+  .results-wrap { margin-top: 30px; }
 
   .results-panel {
     background: var(--bg-panel);
     border: 1px solid var(--border-dim);
-    position: relative;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(18px);
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(18px);
     transition: opacity .5s ease, transform .5s ease;
     pointer-events: none;
   }
-
   .results-panel::before {
     content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg,
-      var(--c-template), var(--c-objective), var(--c-punishment), var(--c-disaster), var(--c-material)
+      var(--c-template), var(--c-objective), var(--c-punishment),
+      var(--c-disaster), var(--c-material)
     );
-    box-shadow:
-      0 0 12px var(--c-template),
-      0 0 28px rgba(255,215,0,.3);
+    box-shadow: 0 0 12px var(--c-template), 0 0 28px rgba(255,215,0,.3);
   }
-
-  .results-panel.visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: all;
-  }
+  .results-panel.visible { opacity:1; transform:translateY(0); pointer-events:all; }
 
   .results-head {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    display: flex; align-items: center; gap: 14px;
     padding: 18px 22px;
     border-bottom: 1px solid var(--border-dim);
   }
-
   .results-title {
-    font-family: var(--font-head);
-    font-size: 17px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
+    font-family: var(--font-head); font-size: 17px;
+    letter-spacing: 4px; text-transform: uppercase;
     background: linear-gradient(90deg, var(--c-template), var(--c-disaster));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
-
   .results-badge {
-    font-size: 9px;
-    letter-spacing: 2px;
-    padding: 3px 10px;
-    border: 1px solid rgba(255,215,0,.35);
-    color: rgba(255,215,0,.55);
-    text-transform: uppercase;
-    margin-left: auto;
+    font-size: 9px; letter-spacing: 2px; padding: 3px 10px;
+    border: 1px solid rgba(255,215,0,.35); color: rgba(255,215,0,.55);
+    text-transform: uppercase; margin-left: auto;
   }
 
-  /* 5-column results grid */
   .results-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
   }
-
-  @media (max-width: 800px) {
-    .results-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 460px) {
-    .results-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 800px) { .results-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 460px) { .results-grid { grid-template-columns: 1fr; } }
 
   .result-cell {
     padding: 20px 18px;
@@ -541,147 +417,110 @@
     border-bottom: 1px solid var(--border-dim);
     transition: background .3s;
   }
-
   .result-cell:last-child { border-right: none; }
-
   .result-cell:hover { background: rgba(255,255,255,.02); }
 
   .rc-label {
-    font-size: 8.5px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.25);
-    margin-bottom: 9px;
+    font-size: 8.5px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,.25); margin-bottom: 9px;
   }
-
   .rc-value {
-    font-family: var(--font-head);
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    line-height: 1.4;
+    font-family: var(--font-head); font-size: 12px;
+    letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.4;
   }
 
-  /* actions row */
+  /* material result cell — wraps chips */
+  .rc-mat-chips {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;
+  }
+  .rc-mat-chip {
+    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 7px;
+    border: 1px solid rgba(105,255,71,.4); color: var(--c-material);
+    background: rgba(105,255,71,.05);
+  }
+
   .results-actions {
-    display: flex;
-    gap: 10px;
-    padding: 14px 22px;
-    border-top: 1px solid var(--border-dim);
-    flex-wrap: wrap;
+    display: flex; gap: 10px; padding: 14px 22px;
+    border-top: 1px solid var(--border-dim); flex-wrap: wrap;
   }
-
   .act-btn {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 8px 18px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,.18);
-    color: rgba(255,255,255,.5);
-    cursor: pointer;
-    transition: all .18s;
+    font-family: var(--font-mono); font-size: 9px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 18px; background: transparent;
+    border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.5);
+    cursor: pointer; transition: all .18s;
   }
-
-  .act-btn:hover {
-    border-color: rgba(255,255,255,.45);
-    color: #fff;
-  }
-
-  .act-btn.danger {
-    border-color: rgba(255,23,68,.3);
-    color: rgba(255,23,68,.5);
-  }
-
+  .act-btn:hover { border-color: rgba(255,255,255,.45); color:#fff; }
+  .act-btn.danger { border-color: rgba(255,23,68,.3); color: rgba(255,23,68,.5); }
   .act-btn.danger:hover {
-    border-color: #FF1744;
-    color: #FF1744;
+    border-color: #FF1744; color: #FF1744;
     box-shadow: 0 0 10px rgba(255,23,68,.25);
   }
 
-  /* ══════════════════════════════════════════════
-     CORNER DECOR (fixed, cosmetic)
-  ══════════════════════════════════════════════ */
+  /* corner decor */
   .sys-label {
-    position: fixed;
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    color: rgba(255,255,255,.07);
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    pointer-events: none;
-    z-index: 2;
+    position: fixed; font-size: 8px; letter-spacing: 1.5px;
+    color: rgba(255,255,255,.07); font-family: var(--font-mono);
+    text-transform: uppercase; pointer-events: none; z-index: 2;
   }
+  .sys-label.tl { top:10px; left:14px; }
+  .sys-label.tr { top:10px; right:14px; }
+  .sys-label.bl { bottom:10px; left:14px; }
+  .sys-label.br { bottom:10px; right:14px; }
 
-  .sys-label.tl { top: 10px; left: 14px; }
-  .sys-label.tr { top: 10px; right: 14px; }
-  .sys-label.bl { bottom: 10px; left: 14px; }
-  .sys-label.br { bottom: 10px; right: 14px; }
-
-  /* landed flash */
   @keyframes landFlash {
-    0%   { box-shadow: 0 0 0 0 var(--pc); }
+    0%   { box-shadow: 0 0 0 0   var(--pc); }
     40%  { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
-    100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    100% { box-shadow: 0 0 0 0   rgba(255,255,255,0); }
   }
-
-  .wheel-panel.just-landed {
-    animation: landFlash .55s ease-out forwards;
-  }
-
+  .wheel-panel.just-landed { animation: landFlash .55s ease-out forwards; }
 </style>
 </head>
 <body>
 
-<!-- cosmetic corner labels -->
-<div class="sys-label tl">SYS://WHEEL_ENGINE v3.0</div>
+<div class="sys-label tl">SYS://WHEEL_ENGINE v3.1</div>
 <div class="sys-label tr">CHALLENGE_GEN.EXE</div>
 <div class="sys-label bl">OFFLINE · SELF-CONTAINED</div>
 <div class="sys-label br">5 WHEELS ACTIVE</div>
 
 <div class="page-wrap">
 
-  <!-- ═══ HEADER ═══ -->
+  <!-- HEADER -->
   <div class="header">
     <div class="header-eyebrow">YouTube Content Creation System</div>
     <div class="header-title">Random Challenge<br>Wheel Engine</div>
     <div class="header-rule"></div>
   </div>
 
-  <!-- ═══ SPIN ALL ═══ -->
+  <!-- SPIN ALL -->
   <div class="spin-all-wrap">
     <button class="spin-all-btn" id="spinAllBtn" onclick="spinAll()">
       ⚡&nbsp; SPIN ALL WHEELS &nbsp;⚡
     </button>
   </div>
 
-  <!-- ═══ STATUS BAR ═══ -->
+  <!-- STATUS -->
   <div class="status-bar" id="statusBar">
     Spin the <span class="hl">TEMPLATE WHEEL</span> first — or press SPIN ALL to generate a full challenge
   </div>
 
-  <!-- ═══ TEMPLATE WHEEL (full-width) ═══ -->
+  <!-- TEMPLATE WHEEL (full width) -->
   <div class="template-row">
-    <div class="wheel-panel" id="panel-template"
-         style="--pc: var(--c-template)">
+    <div class="wheel-panel" id="panel-template" style="--pc: var(--c-template)">
       <div class="scan-sweep"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span>
       <span class="bracket bl"></span><span class="bracket br"></span>
-
       <div class="panel-header">
         <span class="panel-num">WHEEL 01</span>
         <span class="panel-name">Template</span>
         <span class="panel-lock" id="lock-template">🎯</span>
       </div>
-
       <div class="panel-display">
         <div class="display-sublabel">Active Template</div>
         <div class="display-value state-idle" id="display-template">— Awaiting Spin —</div>
       </div>
-
       <div class="panel-tags" id="tags-template"></div>
-
       <div class="panel-footer">
         <span class="panel-status s-ready" id="status-template">READY</span>
         <button class="spin-btn" id="btn-template" onclick="spinSingle('template')">▶ SPIN</button>
@@ -689,16 +528,14 @@
     </div>
   </div>
 
-  <!-- ═══ 2×2 SUB-WHEELS ═══ -->
+  <!-- 2×2 SUB-WHEELS -->
   <div class="sub-wheels-grid">
 
     <!-- OBJECTIVE -->
-    <div class="wheel-panel locked" id="panel-objective"
-         style="--pc: var(--c-objective)">
+    <div class="wheel-panel locked" id="panel-objective" style="--pc: var(--c-objective)">
       <div class="scan-sweep"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span>
       <span class="bracket bl"></span><span class="bracket br"></span>
-
       <div class="panel-header">
         <span class="panel-num">WHEEL 02</span>
         <span class="panel-name">Objective</span>
@@ -716,12 +553,10 @@
     </div>
 
     <!-- PUNISHMENT -->
-    <div class="wheel-panel locked" id="panel-punishment"
-         style="--pc: var(--c-punishment)">
+    <div class="wheel-panel locked" id="panel-punishment" style="--pc: var(--c-punishment)">
       <div class="scan-sweep"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span>
       <span class="bracket bl"></span><span class="bracket br"></span>
-
       <div class="panel-header">
         <span class="panel-num">WHEEL 03</span>
         <span class="panel-name">Punishment</span>
@@ -739,12 +574,10 @@
     </div>
 
     <!-- DISASTER -->
-    <div class="wheel-panel locked" id="panel-disaster"
-         style="--pc: var(--c-disaster)">
+    <div class="wheel-panel locked" id="panel-disaster" style="--pc: var(--c-disaster)">
       <div class="scan-sweep"></div>
       <span class="bracket tl"></span><span class="bracket tr"></span>
       <span class="bracket bl"></span><span class="bracket br"></span>
-
       <div class="panel-header">
         <span class="panel-num">WHEEL 04</span>
         <span class="panel-name">Disaster</span>
@@ -761,234 +594,168 @@
       </div>
     </div>
 
-    <!-- MATERIAL -->
-    <div class="wheel-panel locked" id="panel-material"
-         style="--pc: var(--c-material)">
-      <div class="scan-sweep"></div>
+    <!-- MATERIAL (static display — no spin) -->
+    <div class="wheel-panel locked" id="panel-material" style="--pc: var(--c-material)">
       <span class="bracket tl"></span><span class="bracket tr"></span>
       <span class="bracket bl"></span><span class="bracket br"></span>
-
       <div class="panel-header">
         <span class="panel-num">WHEEL 05</span>
-        <span class="panel-name">Material</span>
+        <span class="panel-name">Materials</span>
         <span class="panel-lock" id="lock-material">🔒</span>
       </div>
-      <div class="panel-display">
-        <div class="display-sublabel">Your Build Tool</div>
-        <div class="display-value state-idle" id="display-material">LOCKED</div>
+
+      <!-- locked placeholder -->
+      <div class="material-board" id="material-board">
+        <div class="material-board-label">Available Materials</div>
+        <div class="material-board-locked" id="mat-locked-msg">LOCKED</div>
+        <div class="material-chips" id="mat-chips" style="display:none"></div>
       </div>
-      <div class="panel-tags" id="tags-material"></div>
+
       <div class="panel-footer">
         <span class="panel-status s-locked" id="status-material">AWAITING TEMPLATE</span>
-        <button class="spin-btn" id="btn-material" disabled onclick="spinSingle('material')">▶ SPIN</button>
+        <span class="mat-count hidden" id="mat-count"></span>
       </div>
     </div>
 
   </div><!-- /.sub-wheels-grid -->
 
-  <!-- ═══ RESULTS SUMMARY ═══ -->
+  <!-- RESULTS -->
   <div class="results-wrap">
     <div class="results-panel" id="resultsPanel">
-
       <div class="results-head">
         <span class="results-title">Challenge Summary</span>
         <span class="results-badge" id="resultsBadge">Partial</span>
       </div>
-
       <div class="results-grid">
         <div class="result-cell">
           <div class="rc-label">Template</div>
-          <div class="rc-value" id="result-template" style="color: var(--c-template)">—</div>
+          <div class="rc-value" id="result-template" style="color:var(--c-template)">—</div>
         </div>
         <div class="result-cell">
           <div class="rc-label">Objective</div>
-          <div class="rc-value" id="result-objective" style="color: var(--c-objective)">—</div>
+          <div class="rc-value" id="result-objective" style="color:var(--c-objective)">—</div>
         </div>
         <div class="result-cell">
           <div class="rc-label">Punishment</div>
-          <div class="rc-value" id="result-punishment" style="color: var(--c-punishment)">—</div>
+          <div class="rc-value" id="result-punishment" style="color:var(--c-punishment)">—</div>
         </div>
         <div class="result-cell">
           <div class="rc-label">Disaster</div>
-          <div class="rc-value" id="result-disaster" style="color: var(--c-disaster)">—</div>
+          <div class="rc-value" id="result-disaster" style="color:var(--c-disaster)">—</div>
         </div>
         <div class="result-cell" style="border-right:none">
-          <div class="rc-label">Material</div>
-          <div class="rc-value" id="result-material" style="color: var(--c-material)">—</div>
+          <div class="rc-label">Materials</div>
+          <div class="rc-mat-chips" id="result-material">
+            <span style="color:rgba(255,255,255,.25);font-size:11px">—</span>
+          </div>
         </div>
       </div>
-
       <div class="results-actions">
         <button class="act-btn" id="copyBtn" onclick="copySummary()">📋 COPY SUMMARY</button>
         <button class="act-btn danger" onclick="resetAll()">↺ RESET ALL WHEELS</button>
       </div>
-
     </div>
   </div>
 
 </div><!-- /.page-wrap -->
 
 <script>
-/* ─────────────────────────────────────────────────────────────
-   DATA
-───────────────────────────────────────────────────────────── */
+/* ── DATA ── */
 const TEMPLATES = ['Build & Break', 'Transport Chaos', 'Survival Timer', 'Optimization Mode'];
 
 const DATA = {
   'Build & Break': {
-    objectives: [
-      'Build strongest tower',
-      'Build longest bridge',
-      'Build strongest shelter',
-      'Build anti-collapse structure',
-      'Build impact-resistant wall'
-    ],
-    punishments: [
-      'Destroy 25% of structure',
-      'Remove support pieces',
-      'Reduce build time',
-      'Add extra weight',
-      'Remove one tool'
-    ],
-    disasters: [
-      'Vibration shaking',
-      'Windstorm',
-      'Falling impacts',
-      'Tilted platform',
-      'Progressive shaking'
-    ],
-    materials: [
-      'Cardboard','Paper','Tape','Glue',
-      'Straws','Plastic cups','Rubber bands','Sticks (wood/bamboo)'
-    ]
+    objectives:  ['Build strongest tower','Build longest bridge','Build strongest shelter','Build anti-collapse structure','Build impact-resistant wall'],
+    punishments: ['Destroy 25% of structure','Remove support pieces','Reduce build time','Add extra weight','Remove one tool'],
+    disasters:   ['Vibration shaking','Windstorm','Falling impacts','Tilted platform','Progressive shaking'],
+    materials:   ['Cardboard','Paper','Tape','Glue','Straws','Plastic cups','Rubber bands','Sticks (wood/bamboo)']
   },
   'Transport Chaos': {
-    objectives: [
-      'Move object A to B',
-      'Build conveyor system',
-      'Build marble transport route',
-      'Build fastest transport path',
-      'Build obstacle bypass system'
-    ],
-    punishments: [
-      'Block one route',
-      'Reverse slope direction',
-      'Remove transport section',
-      'Add obstacle',
-      'Reduce usable materials'
-    ],
-    disasters: [
-      'Tilted platform',
-      'Falling obstacles',
-      'Wind bursts',
-      'Route flooding',
-      'Moving barriers'
-    ],
-    materials: [
-      'Straws','Sticks','Tape','Magnets',
-      'Marbles / steel balls','Plastic cups','Rubber bands','Cardboard'
-    ]
+    objectives:  ['Move object A to B','Build conveyor system','Build marble transport route','Build fastest transport path','Build obstacle bypass system'],
+    punishments: ['Block one route','Reverse slope direction','Remove transport section','Add obstacle','Reduce usable materials'],
+    disasters:   ['Tilted platform','Falling obstacles','Wind bursts','Route flooding','Moving barriers'],
+    materials:   ['Straws','Sticks','Tape','Magnets','Marbles / steel balls','Plastic cups','Rubber bands','Cardboard']
   },
   'Survival Timer': {
-    objectives: [
-      'Protect core object',
-      'Keep object dry',
-      'Survive for 2 minutes',
-      'Prevent collapse',
-      'Keep object elevated'
-    ],
-    punishments: [
-      'Destroy 25% of structure',
-      'Remove support system',
-      'Continuous degradation',
-      'Reduce preparation time',
-      'Force partial rebuild'
-    ],
-    disasters: [
-      'Water flood',
-      'Wind + water cycle',
-      'Continuous wind',
-      'Sand invasion',
-      'Tilted platform'
-    ],
-    materials: [
-      'Cardboard','Tape','Glue','Plastic cups','Straws','Water','Sand'
-    ]
+    objectives:  ['Protect core object','Keep object dry','Survive for 2 minutes','Prevent collapse','Keep object elevated'],
+    punishments: ['Destroy 25% of structure','Remove support system','Continuous degradation','Reduce preparation time','Force partial rebuild'],
+    disasters:   ['Water flood','Wind + water cycle','Continuous wind','Sand invasion','Tilted platform'],
+    materials:   ['Cardboard','Tape','Glue','Plastic cups','Straws','Water','Sand']
   },
   'Optimization Mode': {
-    objectives: [
-      'Maximize efficiency',
-      'Minimize material use',
-      'Fastest completion',
-      'Longest survival time',
-      'Highest stability system'
-    ],
-    punishments: [
-      'Random rule mutation',
-      'Disable one material',
-      'Sudden objective change',
-      'Force redesign',
-      'Time reduction'
-    ],
-    disasters: [
-      'Mixed random events',
-      'Water flooding',
-      'Wind bursts',
-      'Escalating chaos',
-      'Vibration shaking'
-    ],
-    materials: [
-      'Cardboard','Tape','Magnets','Marbles','Rubber bands','Ice','Slime'
-    ]
+    objectives:  ['Maximize efficiency','Minimize material use','Fastest completion','Longest survival time','Highest stability system'],
+    punishments: ['Random rule mutation','Disable one material','Sudden objective change','Force redesign','Time reduction'],
+    disasters:   ['Mixed random events','Water flooding','Wind bursts','Escalating chaos','Vibration shaking'],
+    materials:   ['Cardboard','Tape','Magnets','Marbles','Rubber bands','Ice','Slime']
   }
 };
 
-/* ─────────────────────────────────────────────────────────────
-   STATE
-───────────────────────────────────────────────────────────── */
+/* ── STATE ── */
 const state = {
-  template:   null,
-  objective:  null,
-  punishment: null,
-  disaster:   null,
-  material:   null,
+  template: null, objective: null, punishment: null, disaster: null,
+  materials: [],  // full array for material panel
   busy: false
 };
 
-/* ─────────────────────────────────────────────────────────────
-   INIT
-───────────────────────────────────────────────────────────── */
-function init() {
-  renderTags('template', TEMPLATES);
-}
+/* ── INIT ── */
+function init() { renderTags('template', TEMPLATES); }
 
-/* ─────────────────────────────────────────────────────────────
-   TAG RENDERING
-───────────────────────────────────────────────────────────── */
+/* ── TAG RENDERING (spin wheels) ── */
 function renderTags(wheel, items) {
   const el = document.getElementById('tags-' + wheel);
+  if (!el) return;
   el.innerHTML = '';
   items.forEach(item => {
     const t = document.createElement('span');
-    t.className = 'tag';
-    t.textContent = item;
+    t.className = 'tag'; t.textContent = item;
     el.appendChild(t);
   });
 }
-
 function highlightTag(wheel, value) {
   const el = document.getElementById('tags-' + wheel);
   if (!el) return;
-  el.querySelectorAll('.tag').forEach(t => {
-    t.classList.toggle('tag-active', t.textContent === value);
-  });
+  el.querySelectorAll('.tag').forEach(t =>
+    t.classList.toggle('tag-active', t.textContent === value)
+  );
 }
 
-/* ─────────────────────────────────────────────────────────────
-   UNLOCK SUB-WHEELS
-───────────────────────────────────────────────────────────── */
+/* ── SHOW MATERIALS (static panel) ── */
+function showMaterials(templateName) {
+  const items = DATA[templateName].materials;
+  state.materials = items;
+
+  const lockedMsg = document.getElementById('mat-locked-msg');
+  const chipsEl   = document.getElementById('mat-chips');
+  const countEl   = document.getElementById('mat-count');
+
+  lockedMsg.style.display = 'none';
+  chipsEl.style.display   = 'flex';
+  chipsEl.innerHTML = '';
+
+  items.forEach((item, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'mat-chip';
+    chip.textContent = item;
+    chipsEl.appendChild(chip);
+    // staggered fade-in
+    setTimeout(() => chip.classList.add('visible'), 60 + i * 55);
+  });
+
+  // unlock panel
+  const panel = document.getElementById('panel-material');
+  panel.classList.remove('locked');
+  panel.classList.add('unlocked', 'just-landed');
+  setTimeout(() => panel.classList.remove('just-landed'), 600);
+
+  document.getElementById('lock-material').textContent = '✓';
+  setStatus('material', 'ALL MATERIALS SHOWN', 's-done');
+  countEl.textContent = items.length + ' MATERIALS';
+  countEl.classList.remove('hidden');
+}
+
+/* ── UNLOCK SPIN SUB-WHEELS (objective, punishment, disaster only) ── */
 function unlockSubWheels() {
-  ['objective','punishment','disaster','material'].forEach(w => {
+  ['objective','punishment','disaster'].forEach(w => {
     const panel = document.getElementById('panel-' + w);
     panel.classList.remove('locked');
     panel.classList.add('unlocked');
@@ -998,78 +765,60 @@ function unlockSubWheels() {
   });
 }
 
-/* ─────────────────────────────────────────────────────────────
-   STATUS HELPERS
-───────────────────────────────────────────────────────────── */
+/* ── STATUS HELPERS ── */
 function setStatus(wheel, text, cls) {
   const el = document.getElementById('status-' + wheel);
   el.textContent = text;
   el.className = 'panel-status ' + cls;
 }
-
 function setStatusBar(html) {
   document.getElementById('statusBar').innerHTML = html;
 }
 
-/* ─────────────────────────────────────────────────────────────
-   SPIN ENGINE
-   Returns a Promise that resolves with the final value.
-───────────────────────────────────────────────────────────── */
+/* ── SPIN ENGINE ── */
 function spinWheel(wheelId, items, finalValue, startDelay) {
   return new Promise(resolve => {
     setTimeout(() => {
-      const dispEl   = document.getElementById('display-' + wheelId);
-      const panelEl  = document.getElementById('panel-' + wheelId);
-      const btnEl    = document.getElementById('btn-' + wheelId);
+      const dispEl  = document.getElementById('display-' + wheelId);
+      const panelEl = document.getElementById('panel-' + wheelId);
+      const btnEl   = document.getElementById('btn-' + wheelId);
 
       panelEl.classList.add('spinning');
       dispEl.className = 'display-value state-spinning';
       setStatus(wheelId, 'SPINNING...', 's-spin');
       if (btnEl) btnEl.disabled = true;
 
-      let step  = 0;
-      const FAST_STEPS = 18;
-      const SLOW_STEPS = 10;
-      const TOTAL      = FAST_STEPS + SLOW_STEPS;
+      let step = 0;
+      const FAST = 18, SLOW = 10, TOTAL = FAST + SLOW;
       let delay = 55;
 
       function tick() {
-        const rand = items[Math.floor(Math.random() * items.length)];
-        dispEl.textContent = rand.toUpperCase();
+        dispEl.textContent = items[Math.floor(Math.random() * items.length)].toUpperCase();
         step++;
-
         if (step < TOTAL) {
-          if (step >= FAST_STEPS) delay += 28; // decelerate
+          if (step >= FAST) delay += 28;
           setTimeout(tick, delay);
         } else {
-          // Land!
           dispEl.textContent = finalValue.toUpperCase();
           dispEl.className   = 'display-value state-result';
           panelEl.classList.remove('spinning');
           panelEl.classList.add('just-landed');
           setStatus(wheelId, 'LOCKED IN', 's-done');
-          if (btnEl && wheelId !== 'template') btnEl.disabled = false;
-          if (wheelId === 'template')          btnEl.disabled = false;
-
+          if (btnEl) btnEl.disabled = false;
           setTimeout(() => panelEl.classList.remove('just-landed'), 600);
           highlightTag(wheelId, finalValue);
           resolve(finalValue);
         }
       }
-
       tick();
     }, startDelay);
   });
 }
 
-/* ─────────────────────────────────────────────────────────────
-   SPIN SINGLE (individual button)
-───────────────────────────────────────────────────────────── */
+/* ── SPIN SINGLE ── */
 async function spinSingle(wheelId) {
   if (state.busy) return;
-
-  let items, final;
-
+  let items;
   if (wheelId === 'template') {
     items = TEMPLATES;
   } else {
@@ -1078,14 +827,13 @@ async function spinSingle(wheelId) {
     if      (wheelId === 'objective')  items = d.objectives;
     else if (wheelId === 'punishment') items = d.punishments;
     else if (wheelId === 'disaster')   items = d.disasters;
-    else if (wheelId === 'material')   items = d.materials;
   }
 
-  final = items[Math.floor(Math.random() * items.length)];
+  const final = items[Math.floor(Math.random() * items.length)];
 
   state.busy = true;
   document.getElementById('spinAllBtn').disabled = true;
-  disableAllBtns(true);
+  disableSpinBtns(true);
 
   const result = await spinWheel(wheelId, items, final, 0);
   state[wheelId] = result;
@@ -1097,121 +845,118 @@ async function spinSingle(wheelId) {
 
   state.busy = false;
   document.getElementById('spinAllBtn').disabled = false;
-  disableAllBtns(false);
-
+  disableSpinBtns(false);
   refreshResults();
 }
 
-/* ─────────────────────────────────────────────────────────────
-   SPIN ALL
-───────────────────────────────────────────────────────────── */
+/* ── SPIN ALL ── */
 async function spinAll() {
   if (state.busy) return;
   state.busy = true;
-
   document.getElementById('spinAllBtn').disabled = true;
-  disableAllBtns(true);
+  disableSpinBtns(true);
 
-  // Pick all values up front
-  const tpl  = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
-  const d    = DATA[tpl];
-  const obj  = d.objectives [Math.floor(Math.random() * d.objectives.length)];
-  const pun  = d.punishments[Math.floor(Math.random() * d.punishments.length)];
-  const dis  = d.disasters  [Math.floor(Math.random() * d.disasters.length)];
-  const mat  = d.materials  [Math.floor(Math.random() * d.materials.length)];
+  const tpl = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
+  const d   = DATA[tpl];
+  const obj = d.objectives [Math.floor(Math.random() * d.objectives.length)];
+  const pun = d.punishments[Math.floor(Math.random() * d.punishments.length)];
+  const dis = d.disasters  [Math.floor(Math.random() * d.disasters.length)];
 
   setStatusBar('⚡ GENERATING FULL CHALLENGE...');
-  loadTemplate(tpl); // load tags before spinning
+  loadTemplate(tpl); // pre-populate tags & materials
 
-  // Template first — wait for it
   await spinWheel('template', TEMPLATES, tpl, 0);
   state.template = tpl;
   setStatusBar(`Template <span class="hl">${tpl}</span> — spinning remaining wheels...`);
 
-  // Other 4 with staggered start
-  const [r1, r2, r3, r4] = await Promise.all([
+  const [r1, r2, r3] = await Promise.all([
     spinWheel('objective',  d.objectives,  obj, 180),
     spinWheel('punishment', d.punishments, pun, 420),
     spinWheel('disaster',   d.disasters,   dis, 660),
-    spinWheel('material',   d.materials,   mat, 900),
   ]);
 
   state.objective  = r1;
   state.punishment = r2;
   state.disaster   = r3;
-  state.material   = r4;
 
   state.busy = false;
   document.getElementById('spinAllBtn').disabled = false;
-  disableAllBtns(false);
-
+  disableSpinBtns(false);
   setStatusBar(`🎯 Challenge ready — <span class="hl">${tpl}</span> · ${obj}`);
   refreshResults();
 }
 
-/* ─────────────────────────────────────────────────────────────
-   LOAD TEMPLATE DATA into sub-wheel tag strips
-───────────────────────────────────────────────────────────── */
+/* ── LOAD TEMPLATE ── */
 function loadTemplate(name) {
   const d = DATA[name];
   renderTags('objective',  d.objectives);
   renderTags('punishment', d.punishments);
   renderTags('disaster',   d.disasters);
-  renderTags('material',   d.materials);
 
-  // Reset sub-wheel display text only if they were still locked/idle
-  ['objective','punishment','disaster','material'].forEach(w => {
+  // Reset spin-wheel displays if still idle/locked
+  ['objective','punishment','disaster'].forEach(w => {
     const el = document.getElementById('display-' + w);
     if (el.textContent === 'LOCKED' || el.classList.contains('state-idle')) {
-      el.textContent  = '— Spin to Reveal —';
-      el.className    = 'display-value state-idle';
+      el.textContent = '— Spin to Reveal —';
+      el.className   = 'display-value state-idle';
     }
-    state[w] = null; // clear old result when template changes
+    state[w] = null;
   });
 
   unlockSubWheels();
+  showMaterials(name); // auto-show all materials
 }
 
-/* ─────────────────────────────────────────────────────────────
-   RESULTS
-───────────────────────────────────────────────────────────── */
+/* ── RESULTS ── */
 function refreshResults() {
-  const keys   = ['template','objective','punishment','disaster','material'];
-  const hasAny = keys.some(k => state[k]);
-  const hasAll = keys.every(k => state[k]);
-  const panel  = document.getElementById('resultsPanel');
+  const spinKeys = ['template','objective','punishment','disaster'];
+  const hasSpun  = spinKeys.some(k => state[k]);
+  const hasAll   = spinKeys.every(k => state[k]) && state.materials.length > 0;
+  const panel    = document.getElementById('resultsPanel');
 
-  if (hasAny) {
-    keys.forEach(k => {
+  if (hasSpun || state.materials.length) {
+    // spin wheel results
+    spinKeys.forEach(k => {
       const el = document.getElementById('result-' + k);
       if (el) el.textContent = state[k] ? state[k].toUpperCase() : '—';
     });
+
+    // materials list as chips
+    const matEl = document.getElementById('result-material');
+    if (state.materials.length) {
+      matEl.innerHTML = '';
+      state.materials.forEach(m => {
+        const chip = document.createElement('span');
+        chip.className = 'rc-mat-chip';
+        chip.textContent = m;
+        matEl.appendChild(chip);
+      });
+    }
+
     panel.classList.add('visible');
     document.getElementById('resultsBadge').textContent = hasAll ? 'Complete' : 'Partial';
   }
 }
 
-/* ─────────────────────────────────────────────────────────────
-   DISABLE / ENABLE ALL INDIVIDUAL BUTTONS
-───────────────────────────────────────────────────────────── */
-function disableAllBtns(off) {
-  ['template','objective','punishment','disaster','material'].forEach(w => {
+/* ── DISABLE SPIN BUTTONS (only the 4 spin wheels, not material) ── */
+function disableSpinBtns(off) {
+  ['template','objective','punishment','disaster'].forEach(w => {
     const btn = document.getElementById('btn-' + w);
     if (!btn) return;
     if (off) {
       btn.disabled = true;
     } else {
-      // Only enable sub-wheels if template is set
       if (w === 'template') btn.disabled = false;
       else                  btn.disabled = !state.template;
     }
   });
 }
 
-/* ─────────────────────────────────────────────────────────────
-   COPY SUMMARY
-───────────────────────────────────────────────────────────── */
+/* ── COPY SUMMARY ── */
 function copySummary() {
+  const matList = state.materials.length
+    ? state.materials.join(', ')
+    : '—';
   const lines = [
     '╔══════════════════════════════════════════╗',
     '║   RANDOM CHALLENGE WHEEL ENGINE          ║',
@@ -1221,45 +966,39 @@ function copySummary() {
     `  🎯 OBJECTIVE  →  ${state.objective  || '—'}`,
     `  💀 PUNISHMENT →  ${state.punishment || '—'}`,
     `  ⚡ DISASTER   →  ${state.disaster   || '—'}`,
-    `  🔧 MATERIAL   →  ${state.material   || '—'}`,
+    `  🔧 MATERIALS  →  ${matList}`,
     '',
     '  Generated by Random Challenge Wheel Engine'
   ].join('\n');
 
   const btn = document.getElementById('copyBtn');
+  const flash = () => {
+    btn.textContent = '✓ COPIED TO CLIPBOARD';
+    setTimeout(() => btn.textContent = '📋 COPY SUMMARY', 2200);
+  };
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(lines).then(() => flash());
+    navigator.clipboard.writeText(lines).then(flash);
   } else {
     const ta = document.createElement('textarea');
-    ta.value = lines;
-    ta.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(ta);
-    ta.focus(); ta.select();
+    ta.value = lines; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
     document.execCommand('copy');
     document.body.removeChild(ta);
     flash();
   }
-
-  function flash() {
-    btn.textContent = '✓ COPIED TO CLIPBOARD';
-    setTimeout(() => btn.textContent = '📋 COPY SUMMARY', 2200);
-  }
 }
 
-/* ─────────────────────────────────────────────────────────────
-   RESET
-───────────────────────────────────────────────────────────── */
+/* ── RESET ── */
 function resetAll() {
-  // Clear state
   Object.assign(state, {
-    template:null, objective:null, punishment:null, disaster:null, material:null, busy:false
+    template:null, objective:null, punishment:null,
+    disaster:null, materials:[], busy:false
   });
 
-  // Template wheel
+  // Template
   const td = document.getElementById('display-template');
-  td.textContent = '— Awaiting Spin —';
-  td.className   = 'display-value state-idle';
+  td.textContent = '— Awaiting Spin —'; td.className = 'display-value state-idle';
   renderTags('template', TEMPLATES);
   highlightTag('template', '');
   setStatus('template', 'READY', 's-ready');
@@ -1267,30 +1006,35 @@ function resetAll() {
   document.getElementById('btn-template').disabled = false;
   document.getElementById('panel-template').classList.remove('spinning','just-landed');
 
-  // Sub wheels
-  ['objective','punishment','disaster','material'].forEach(w => {
+  // Spin wheels
+  ['objective','punishment','disaster'].forEach(w => {
     const dd = document.getElementById('display-' + w);
-    dd.textContent = 'LOCKED';
-    dd.className   = 'display-value state-idle';
+    dd.textContent = 'LOCKED'; dd.className = 'display-value state-idle';
     const p = document.getElementById('panel-' + w);
-    p.classList.remove('unlocked','spinning','just-landed');
-    p.classList.add('locked');
+    p.classList.remove('unlocked','spinning','just-landed'); p.classList.add('locked');
     document.getElementById('btn-' + w).disabled = true;
     document.getElementById('lock-' + w).textContent = '🔒';
     setStatus(w, 'AWAITING TEMPLATE', 's-locked');
     document.getElementById('tags-' + w).innerHTML = '';
   });
 
+  // Material panel reset
+  const matPanel = document.getElementById('panel-material');
+  matPanel.classList.remove('unlocked','just-landed'); matPanel.classList.add('locked');
+  document.getElementById('lock-material').textContent = '🔒';
+  document.getElementById('mat-locked-msg').style.display = '';
+  const chipsEl = document.getElementById('mat-chips');
+  chipsEl.style.display = 'none'; chipsEl.innerHTML = '';
+  setStatus('material', 'AWAITING TEMPLATE', 's-locked');
+  const countEl = document.getElementById('mat-count');
+  countEl.textContent = ''; countEl.classList.add('hidden');
+
   // Results
   document.getElementById('resultsPanel').classList.remove('visible');
   document.getElementById('spinAllBtn').disabled = false;
-
   setStatusBar('Spin the <span class="hl">TEMPLATE WHEEL</span> first — or press SPIN ALL to generate a full challenge');
 }
 
-/* ─────────────────────────────────────────────────────────────
-   BOOT
-───────────────────────────────────────────────────────────── */
 init();
 </script>
 </body>
